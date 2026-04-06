@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${errorTitle}">Error</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container">
+    <div class="error-page">
+        <h1 th:text="${errorTitle}">Error</h1>
+        <p  th:text="${errorMessage}">Something went wrong.</p>
+        <a th:href="@{/dashboard}" class="btn btn-primary">Go to Dashboard</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>User Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="page-header">
+        <h1>User Management</h1>
+        <a th:href="@{/users/new}" class="btn btn-primary">+ New User</a>
+    </div>
+
+    <div class="panel">
+        <table class="table">
+            <thead>
+                <tr><th>ID</th><th>Username</th><th>Email</th>
+                    <th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.id}"></td>
+                    <td th:text="${u.username}"></td>
+                    <td th:text="${u.email ?: '-'}"></td>
+                    <td><span class="badge" th:text="${u.role}"></span></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${u.active} ? 'badge-income' : 'badge-expense'"
+                              th:text="${u.active} ? 'Active' : 'Inactive'"></span>
+                    </td>
+                    <td th:text="${#temporals.format(u.createdAt, 'dd MMM yyyy')}"></td>
+                    <td>
+                        <form th:action="@{/users/{id}/toggle-status(id=${u.id})}"
+                              method="post" style="display:inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button class="btn btn-sm btn-outline"
+                                    th:text="${u.active} ? 'Deactivate' : 'Activate'"></button>
+                        </form>
+                        <form th:action="@{/users/{id}/delete(id=${u.id})}"
+                              method="post" style="display:inline"
+                              onsubmit="return confirm('Delete this user?')">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

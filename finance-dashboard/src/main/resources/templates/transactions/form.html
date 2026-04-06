@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${mode == 'create'} ? 'New Transaction' : 'Edit Transaction'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="container form-container">
+    <h1 th:text="${mode == 'create'} ? 'New Transaction' : 'Edit Transaction'"></h1>
+
+    <form th:action="${mode == 'create'} ? @{/transactions/new} : @{/transactions/{id}/edit(id=${transaction.id})}"
+          th:object="${transaction}" method="post" class="form-card">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+        <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" step="0.01" min="0.01" th:field="*{amount}" required/>
+            <span class="error" th:errors="*{amount}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Type</label>
+            <select th:field="*{type}" required>
+                <option value="">Select type...</option>
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t}"></option>
+            </select>
+            <span class="error" th:errors="*{type}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" th:field="*{category}" placeholder="e.g. Salary, Rent..." required/>
+            <span class="error" th:errors="*{category}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" th:field="*{date}" required/>
+            <span class="error" th:errors="*{date}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Description (optional)</label>
+            <textarea th:field="*{description}" rows="3" placeholder="Notes..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"
+                    th:text="${mode == 'create'} ? 'Create' : 'Update'"></button>
+            <a th:href="@{/transactions}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
