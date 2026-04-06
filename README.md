@@ -9,19 +9,19 @@ A role-based finance management web application built with **Java 17**, **Spring
 ### Login Page
 > `http://localhost:8080/login`
 
-![Login Page](screenshots/login.png)
+![Login Page](<img width="1290" height="908" alt="Screenshot 2026-04-06 142909" src="https://github.com/user-attachments/assets/c939386a-3b35-4304-b279-90ea4501fae1" />
+)
 
-> Demo credentials displayed directly on the login page for ease of evaluation:
-> - `admin / admin123`
-> - `analyst / analyst123`
-> - `viewer / viewer123`
 
 ---
 
 ### Admin Dashboard
 > `http://localhost:8080/dashboard` *(logged in as admin)*
 
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](<img width="1897" height="709" alt="Screenshot 2026-04-06 150411" src="https://github.com/user-attachments/assets/d6db7866-b01e-481f-8d46-dc3a9e919a55" />
+<img width="1901" height="888" alt="Screenshot 2026-04-06 150432" src="https://github.com/user-attachments/assets/36961e98-c148-4d47-87a9-768bbb4bdb65" />
+
+)
 
 The Admin dashboard shows:
 - Total Income, Total Expenses, Net Balance summary cards
@@ -35,7 +35,8 @@ The Admin dashboard shows:
 ### Admin — Transactions List
 > `http://localhost:8080/transactions` *(logged in as admin)*
 
-![Admin Transactions](screenshots/admin-transactions.png)
+![Admin Transactions](<img width="1919" height="856" alt="Screenshot 2026-04-06 150452" src="https://github.com/user-attachments/assets/a0fa322f-ab26-4a6f-9af2-461c321b2b2c" />
+)
 
 Admin sees all transactions with **Edit** and **Delete** buttons visible.
 
@@ -44,14 +45,16 @@ Admin sees all transactions with **Edit** and **Delete** buttons visible.
 ### Admin — New Transaction Form
 > `http://localhost:8080/transactions/new` *(logged in as admin)*
 
-![New Transaction](screenshots/admin-new-transaction.png)
+![New Transaction](<img width="1919" height="833" alt="Screenshot 2026-04-06 150511" src="https://github.com/user-attachments/assets/e3ac13dd-a9f1-4500-9578-acb28734b0ef" />
+)
 
 ---
 
 ### Admin — User Management
 > `http://localhost:8080/users` *(Admin only)*
 
-![User Management](screenshots/admin-users.png)
+![User Management](<img width="1916" height="484" alt="Screenshot 2026-04-06 150536" src="https://github.com/user-attachments/assets/6037bb63-d0da-450d-b483-fc2294b22210" />
+)
 
 Only admins can access this page. It shows all users with their role, status, and action buttons.
 
@@ -60,7 +63,8 @@ Only admins can access this page. It shows all users with their role, status, an
 ### Viewer Dashboard
 > `http://localhost:8080/dashboard` *(logged in as viewer)*
 
-![Viewer Dashboard](screenshots/viewer-dashboard.png)
+![Viewer Dashboard](<img width="1904" height="740" alt="Screenshot 2026-04-06 143028" src="https://github.com/user-attachments/assets/feebbe51-ed65-475c-8330-527a00a7e30d" />
+)
 
 Viewer sees the same summary cards and recent transactions but:
 - Monthly Trend section is **hidden**
@@ -72,7 +76,9 @@ Viewer sees the same summary cards and recent transactions but:
 ### Viewer — Transactions (Read Only)
 > `http://localhost:8080/transactions` *(logged in as viewer)*
 
-![Viewer Transactions](screenshots/viewer-transactions.png)
+![Viewer Transactions](<img width="1910" height="828" alt="Screenshot 2026-04-06 143110" src="https://github.com/user-attachments/assets/ecc606c6-2e7d-429e-a24d-949164ad824e" />
+
+)
 
 Edit and Delete buttons are **not rendered** for the Viewer role.
 
